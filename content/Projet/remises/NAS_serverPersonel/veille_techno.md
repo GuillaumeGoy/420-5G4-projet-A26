@@ -1,3 +1,8 @@
++++
+title = "Veille technologique"
+weight = 2
++++
+
 1.A Premier prompt au AI(Plusieurs prompt pour meilleur adherance.):
 Prompt 2 (utilisateur, texte intégral) :
   « Do an entire research on personal servers(storage/tailscale/Vm/
