@@ -1,13 +1,13 @@
 +++
-title = "Hiérarchie mémoire"
+title = "Serveur/NAS"
 weight = 1
 [params]
-  author = 'Thomas Piquet'
+  author = 'Charles et Guillaume'
 +++
 
 > [!info] 
-> Description du projet et de l'equipe.
+> Les serveurs personnels locaux, ou maintenant souvent appelés NAS (Network Attached Storage), sont de plus en plus populaires. <br><br> Avec les prix qui augmentent : stockage cloud, Netflix, Spotify, VPN, etc. L’option de créer un serveur local, de payer un prix fixe pour la création et d'avoir ensuite un service personnel, confidentiel et gratuit* est très attrayante. <br><br>Le but de ce cours est d’en apprendre plus sur les serveurs personnels et comment en créer un.
 
-## La hiérarchie mémoire dans les microprocesseur généraliste.
+## C'est quoi un serveur local et la creation de ceux-ci.
 
-Par Thomas Piquet.
+Par Guillaume et Charles.
