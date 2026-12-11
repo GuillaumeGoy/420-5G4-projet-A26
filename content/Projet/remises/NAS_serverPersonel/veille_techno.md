@@ -26,6 +26,8 @@ Prompt 3 (utilisateur, consigne de méthode) :
   - Ce document ne remplace pas la documentation officielle des produits cités.
 
 1.B Reponse de l'AI
+
+<details>
 -------------------------------------------------------------------------------
 TABLE DES MATIÈRES
 --------------------------------------------------------------------------------
@@ -805,6 +807,7 @@ Guides et analyses tierces
 ================================================================================
 FIN DU DOCUMENT
 ================================================================================
+</details>
 
 2.Citations
 La plusparts des citation sont les sources direct des application/Os donné dans le prompt. Les autres sont des tutoriel et autre information général. C'est plus un recherche ou il prend les mots importants au lieu de faire un résumé.
