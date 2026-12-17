@@ -3,67 +3,74 @@ title = "NAS partie 1: Introduction"
 weight = 40
 +++
 
-## Cour Partie 1: Introduction aux Serveurs NAS: 
+## Cour Partie 1: Introduction aux Serveurs NAS
 
-1. Vocabulaire important pour le cour.
+### 1. Vocabulaire important pour le cours
 
-a. Serveur:
-Le serveur est un ordinateur qu'on utilise pour le traitement de données et le traitement de ressource. Il ne sont pas pour être utilisé directement.
+#### a. Serveur
+Le serveur est un ordinateur qu'on utilise pour le traitement de données et le traitement de ressources. Ils ne sont pas pour être utilisés directement.
 
-Les serveurs recoivennent une requête et répond avec le service demandé.
+Les serveurs reçoivent une requête et répondent avec le service demandé.
 
-Le mot serveur est souvent relié au compagnie ou fin de production. Mais il est très possible d'utilisé un serveur en local.
+Le mot serveur est souvent relié aux compagnies ou aux fins de production. Mais il est très possible d'utiliser un serveur en local.
 
-b. NAS(Network Attached Storage):
-Un NAS est un type de serveur lié, comme le nom dit, au stockage de données. Les NAS sont le backbone de tout serveur personel. Vous stocké des photos,videos,musique,document. 
+#### b. NAS (Network Attached Storage)
+Un NAS est un type de serveur lié, comme le nom dit, au stockage de données. Les NAS sont la colonne vertébrale de tout serveur personnel. Vous stockez des photos, vidéos, musique, documents.
 
-La technologie de NAS à évolué énormément au fils des années, au point que le NAS est devenu la base du serveur local et souvent interchangable avec celui-ci.
+La technologie des NAS a évolué énormément au fil des années, au point que le NAS est devenu la base du serveur local et souvent interchangable avec celui-ci.
 
-c. TrueNas:
-TrueNAS est un OS, open-source, basée sur Linux. Historiquement, trueNas était basé sur FreeNAS qui était un FreeBSD OS. 
+> [!note]
+> Image à ajouter : photo d'un NAS domestique (ex. : Ugreen) ou d'un vieux PC de bureau transformé en serveur.
 
-Ce qui rend le TrueNAS moderne incroyable est comment il est facile à utilisé(Comparaison aux ancien NASs) et qu'il permet l'installation d'application, de container et de VM rapidement.
+#### c. TrueNAS
+TrueNAS est un OS, open-source, basé sur Linux. Historiquement, TrueNAS était basé sur FreeNAS qui était un OS FreeBSD. Depuis, les éditions CORE et SCALE ont été unifiées sous le nom TrueNAS (TrueNAS, 2026).
 
+Ce qui rend le TrueNAS moderne incroyable est comment il est facile à utiliser (comparaison aux anciens NAS) et qu'il permet l'installation d'applications, de conteneurs et de VM rapidement (TrueNAS, 2026).
 
-d. HexOs:
+#### d. HexOS
+HexOS est une couche logicielle construite sur TrueNAS qui simplifie énormément l'installation et la gestion d'un NAS. Elle permet de rapidement configurer les disques, les applications et les VM (HexOS, 2026).
+IMPORTANT : HexOS est très bien, mais rappelez-vous que si quelque chose manque, vous pouvez le faire avec TrueNAS, qui tourne en dessous de HexOS et reste accessible (VirtualizationHowto, 2024).
 
-HexOs est une application de TrueNas qui simplifie énormément l'installation et la gestion d'un NAS TrueNas. Il permet de rapidement set-up les disques, les applications et VMs.
-IMPORTANT: HexOS est très bien, mais toujours se rappeler que si manque quelque chose, vous pouvez le faire avec le TrueNAS qui run en dessus de HexOS.
+### 2. Pourquoi le NAS
+Environ 50 %+ des utilisateurs moyens vont avoir au moins 2 abonnements mensuels. Mais il est fort probable que vous en avez plus.
 
-2. Pourquoi le NAS:
+Musique, vidéo, stockage sont tous des services qui ont commencé avec un prix raisonnable mais où le service baisse pendant que les prix augmentent.
 
-Environ 50+% des utilsateurs moyen vont avoir au moins 2 abonment mensuel. Mais il est fort probable que vous en avez plus.
+Ou même, vous avez acheté une licence de film et vous l'avez perdue?
 
-Musique, Video, Stockage sont tous des services qui ont commencé avec un prix raisonbale mais que le service baisse pendant que les prix augment. 
+Le serveur NAS est une alternative privée, avec un seul prix au début (l'électricité et la panne de disque restent des paiements). Vous construisez le serveur, vous l'implémentez.
 
-Ou même, vous avez acheter une license de film et vous l'avez perdu?
+Normalement, en quelques années, le serveur va se payer par lui-même.
 
-Le serveur NAS est un alternatif privée, avec un seul prix au début**(Électricité et drive failure reste un paiment.). Vous construisez le serveur, vous l'implimenté.
-
-Normalment, en quelque années, le serveurs va se payer par lui même.
-
-
-3. Ce que vous avez besoin pour créer un NAS: 
+### 3. Ce que vous avez besoin pour créer un NAS
 Un ordinateur, n'importe lequel. Vraiment.
 
-Que vous avez un Raspberry Pie, un vieux laptop ou des pièces non utilisé, vous pouvez créer un NAS.
+Que vous ayez un Raspberry Pi, un vieux ordinateur portable ou des pièces non utilisées, vous pouvez créer un NAS.
 
-TrueNAS à des demande un plus hautes, surtout si on recherche des containeurs/app/VMs en même temp.
+TrueNAS a des exigences un peu plus hautes, surtout si on recherche des conteneurs/apps/VMs en même temps.
 
-Et encore, HexOs à des demandes encore plus hautes.
+Et encore, HexOS a des exigences encore plus hautes.
 
-Vous pouvez avoir un NAS sur une installation Windows, Linus(debian,fedora,Ubuntu,etc),TrueNas, software propriétaire.
+Vous pouvez avoir un NAS sur une installation Windows, Linux (Debian, Fedora, Ubuntu, etc.), TrueNAS, ou un logiciel propriétaire.
 
-Si vous acheter une boîte(Exp:Ugreen), il vont venir avec le prôpre NAS manager. 
+Si vous achetez une boîte (ex. : Ugreen), elle vient avec son propre NAS manager.
 
-Le plus chêr? Le RAM et le Storage. Surtout avec le "Rampocalypse" de ce moment. Il est vraiment chêr/compliquer à se trouver ces pièces nécéssaire à un serveur. Par contre, en se moment, il y a un espoir, la bulle Agentique et instable et les demandes sont à la baisse.
+Le plus cher ? La RAM et le stockage. Surtout avec le "Rampocalypse" de ce moment. Il est vraiment cher/compliqué à trouver ces pièces nécessaires à un serveur. Par contre, en ce moment, il y a un espoir, la bulle agentique est instable et les demandes sont à la baisse.
 
-Il est important d'avoir un SSD pour le boot drive pour avoir plus de vitesse! Celui n'a pas besoin d'être énorme, 250GB est plus que parfait. En même temps, si vous êtes intéressé au VMs, vous devriez avoir un autre SSD pour ceux-ci. (Par contre, si vous avez un installation hors TrueNas ou similaire, un SSD central peut marcher.)
+Il est important d'avoir un SSD pour le boot drive pour avoir plus de vitesse ! Celui-ci n'a pas besoin d'être énorme, 250 Go est plus que parfait. En même temps, si vous êtes intéressé aux VMs, vous devriez avoir un autre SSD pour celles-ci. (Par contre, si vous avez une installation hors TrueNAS ou similaire, un SSD central peut marcher.)
 
-<Info>
-Commencez avec votre demande minimal + une marge de maneuvre: 
-Pas besoin de commencez votre serveur avec le meilleur des CPU, 128gb de RAM, 200gb de storage pool en mirroir. 
-Si vous voulez seulement stocker des données, trouvé une bonne caisse et achété/Amilioré le serveur au besoin.
-</Info>
+> [!info]
+> Commencez avec votre demande minimale + une marge de manœuvre :
+> Pas besoin de commencer votre serveur avec le meilleur des CPU, 128 Go de RAM, 200 Go de stockage en miroir.
+> Si vous voulez seulement stocker des données, trouvez une bonne caisse et achetez/améliorez le serveur au besoin.
+
+> [!note]
+> Image à ajouter : photo des composants d'un NAS (SSD de boot, disques de données, RAM).
 
 Dans la prochaine partie, nous allons parler du serveur tel quel.
+
+## Sources
+
+- TrueNAS — site officiel : [truenas.com](https://www.truenas.com/) et [TrueNAS Community Edition](https://www.truenas.com/truenas-community-edition/) (consulté en décembre 2026).
+- HexOS — site officiel : [hexos.com](https://hexos.com/) (consulté en décembre 2026).
+- Brandon Lee, « HexOS NAS Operating System Runs on TrueNAS SCALE », VirtualizationHowto, 17 septembre 2024. [Lien](https://www.virtualizationhowto.com/2024/09/hexos-nas-operating-system-runs-on-truenas-scale/)

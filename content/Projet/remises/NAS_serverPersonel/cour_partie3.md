@@ -3,51 +3,64 @@ title = "NAS partie 3: Apps,VMs,Containers"
 weight = 40
 +++
 
-# Apps, VMs,Containers.
+## Cour Partie 3: Apps, VMs, Containers
 
-Vous avez terminer l'installation, vous avez créer vos folders et envoyer vos fichiers. Vous avez bien créer un NAS.
+Vous avez terminé l'installation, vous avez créé vos dossiers et envoyé vos fichiers. Vous avez bien créé un NAS.
 
-Mais ce qui sépare les NAS d'avant et les NAS d'aujourd'hui sont les applications et le création de VMs et de containeur rapide et efficace. 
+Mais ce qui sépare les NAS d'avant et les NAS d'aujourd'hui, ce sont les applications et la création de VMs et de conteneurs rapide et efficace.
 
-1. Les Applications: 
+### 1. Les Applications
+Pour commencer, dans TrueNAS ou dans HexOS, allez tout simplement dans l'onglet Apps.
 
-pour commencer, dans TrueNAS ou dans HexOS, aller tout simplement dans l'onglet APP. 
+TrueNAS : cliquez sur Add App et recherchez votre application voulue.
 
-TrueNAS: Cliquer sur add App et rechercher votre application voulu.
+HexOS : parcourez les applications que HexOS vous offre. (Attention/Rappel : s'il manque une application dans HexOS qui existe dans TrueNAS, vous pouvez aller l'installer directement dans TrueNAS (ex. : Tailscale)).
 
-HexOS: Browser les applications que HexOS vous offre.(Attention/Rappel: Si il manque une application dans HexOS qui existe dans TrueNAS, vous pouvez aller l'installer directement dans TrueNAS(Example:Tailscale))
+Certaines applications vont vous demander des options ou des dépendances. Par exemple, une application de base de données va demander un dataset et des variables d'environnement, et une application de média va demander le chemin vers vos fichiers.
 
-Certaines applications vont vous demander des options ou des dépendances(**add to this part)
+> [!note]
+> Image à ajouter : capture d'écran de l'onglet Apps de TrueNAS.
 
+#### Suggestion d'application
+Les applications que je vous suggère sont :
 
-# Suggestion d'application: 
+Le plus important : si vous voulez un moyen simple de vous connecter à votre serveur à distance, cette application est parfaite pour vous.
 
-Les applications que je vous suggère sont:
+Tailscale : Tailscale est un service VPN qui fait la connexion comme si elle était locale et sans avoir besoin d'ouvrir les ports.
 
-Le plus important: Si vous voulez un moyen simple de vous connecter à votre serveur a distance, cette application est parfait pour vous.
+Ports : ligne de connexion du routeur. Normalement fermés aux appareils hors du réseau. Il faut les ouvrir manuellement, mais ceci ouvre une vulnérabilité au système.
 
-Tailscale: Tailscale est un service vpn qui fait la connection comme si elle était local et sans avoir besoin d'ouvrir les ports.
+Tailscale est extrêmement sécurisé, alors l'accès va être très utile.
 
-ports: Ligne de connection du routeur. Normalment fermé aux appareils hors du network. Il faut les ouvrirs manuellement mais ceci auvre un vunérabilité au system.
+Jellyfin : une application open-source qui laisse votre serveur être utilisé comme Netflix ou tout autre service de média (vidéo, audio, images, etc.).
 
-Tailscale est étremement sécuraite, alors l'accès va être très utile. 
+> [!note]
+> Image à ajouter : capture d'écran de l'interface Tailscale (tailnet) ou de Jellyfin.
 
-Jellyfin: Une application open-source qui laisse votre serveur être utilisé comme Netflix ou tout autre service de média.(Vidéo, audio, images,etc.)
+### 2. Les Containers et VMs
+> [!warning]
+> Pour faire des VMs dans TrueNAS ou HexOS, il faut un minimum de puissance :
+> 8 Go de RAM
+> Environ 20 Go+ d'espace HDD (non recommandé) ou SSD.
+> Il faut aussi avoir le minimum nécessaire pour la VM et pour créer des VMs.
 
+Si les applications ne sont pas suffisantes pour vous, les VMs et les conteneurs vont être votre meilleur ami. Les conteneurs sont encore nouveaux dans TrueNAS et pas encore accessibles dans HexOS.
 
-2. Les Containers et VMs.
+Les VMs sont souvent utilisées pour avoir des services non offerts dans TrueNAS. Les deux plus grandes utilisations des VMs en ce moment sont Home Assistant OS (un OS qui gère les objets « Smart Home ») et les AIs.
 
-<!Warning>
-Pour faire des VMs dans TrueNAS ou HexOS il faut un minimum de puissance:
-8GB de RAM
-Environ 20GB+ d'espace HDD(Non recommendé) ou SSD.
-Il faut aussi avoir les minimu nécessaire pour la VM et pour créeer des VMs.
-<!Warning>
+> [!note]
+> Voici la différence entre les conteneurs et les VMs (TrueNAS, 2026) :
+> - **Conteneurs (Docker/LXC)** : légers, ils partagent le noyau de l'hôte. Parfaits pour les applications comme Jellyfin, Nextcloud, Vaultwarden ou Minecraft.
+> - **VMs (KVM)** : isolation complète, chaque VM a son propre noyau. Parfaites pour Home Assistant OS (2 Go de RAM, 2 vCPU, port 8123) ou les AIs.
+>
+> TrueNAS 25.10 « Goldeye » a des interfaces séparées pour la « Virtualization » (VMs) et les « Containers ».
 
-Si les applications ne sont pas suffisant pour vous, les VMs et les containeurs vont être votre meilleur amis. Les conteneur sont encore nouveau dans TrueNAS et pas encore accessible dans HexOS. 
+> [!note]
+> Image à ajouter : capture d'écran de l'interface Virtualization/Containers de TrueNAS 25.10.
 
-Les VMs sont souvent utilsé pour avoir des services non offert dans TrueNAS. Les deux plus grandes utilisation des VMs en ce moment est Home Assistant OS(Un OS qui gère les objects "Smart Home") et les AIs.
+## Sources
 
-(**Add some container stuff here)
-
-
+- TrueNAS — site officiel : [truenas.com](https://www.truenas.com/) et [TrueNAS Community Edition](https://www.truenas.com/truenas-community-edition/) (consulté en décembre 2026).
+- TrueNAS, « TrueNAS 25.10 "Goldeye" Release » (2026). [Lien](https://www.truenas.com/blog/truenas-goldeye-25-10-release/)
+- HexOS — site officiel : [hexos.com](https://hexos.com/) (consulté en décembre 2026).
+- Tailscale, « TrueNAS integration ». [Lien](https://tailscale.com/docs/integrations/truenas)

@@ -3,207 +3,181 @@ title = "NAS partie 2: Installation"
 weight = 40
 +++
 
-## Cour Partie 2: Information sur le set-up et les application importantes.
+## Cour Partie 2: Information sur le set-up et les applications importantes
 
-<info>
-Les notes de cours ont été spéficiquement créer pour TrueNAS/HexOS. Il est très possible de créer un serveur/NAS sur les autres OS, mais les étapes vont être différentes.
-</info>
+> [!info]
+> Les notes de cours ont été spécifiquement créées pour TrueNAS/HexOS. Il est très possible de créer un serveur/NAS sur les autres OS, mais les étapes vont être différentes.
 
-1. Installation:
-Vous avez votre serveur physique prêt, votre rasberry pie, votre laptop, votre tour ou même un rack. Premièrement, vous devez aller chercher le ISO du OS(Operating System/System opérateur). Comme dit dans la première partie, ceci peut être bien ouvert. Cette étape est très similaire peut importe votre OS.
+### 1. Installation
+Vous avez votre serveur physique prêt, votre Raspberry Pi, votre ordinateur portable, votre tour ou même un rack. Premièrement, vous devez aller chercher l'ISO de l'OS (Operating System / système d'exploitation). Comme dit dans la première partie, ceci peut être open source. Cette étape est très similaire peu importe votre OS.
 
-Vous avez besoin d'un clé USB d'au moins 8-16GB et un installateur d'iso.
+Vous avez besoin d'une clé USB d'au moins 8-16 Go et un installateur d'ISO.
 
-Un cable ethernet pour TruNAS/HEXOS.
+Un câble ethernet pour TrueNAS/HexOS.
 
-Installé votre OS sur le SSD principal.
+Installez votre OS sur le SSD principal.
 
-<Warning>L'installation du system operateur va #WIPE# votre disque au complet. Fait attention!</Warning>
+> [!warning]
+> L'installation du système d'exploitation va effacer votre disque au complet. Faites attention !
 
-Faite sûr de noter votre compte utilsateur/password de l'OS.
+Faites sûr de noter votre compte utilisateur/password de l'OS.
 
-Si l'installation de TrueNAS/HEXOS à bien fonctionné. Si vous utilisez un display, ceci est ce qui vous aller voir :
+Si l'installation de TrueNAS/HexOS a bien fonctionné. Si vous utilisez un écran, voici ce que vous allez voir :
 
-<img>./imageNote/truenasTerminal.png</img>
 ![](../imageNote/truenasTerminal.png)
 
-Si vous voyez ceci, bravo! Vous pouvez maintenant prendre le IP de cet installation et vous connecter par #Réseau LOCAL# sur un autre appareil. 
+Si vous voyez ceci, bravo ! Vous pouvez maintenant prendre l'IP de cette installation et vous connecter par le réseau local sur un autre appareil.
 
+### 2. Création du stockage et des pools
+L'installation est terminée, maintenant, il faut créer la structure de votre stockage.
 
-2: Creation du storage et de Pools.
+#### A. Vocabulaire
+Pools (piscines) : les pools sont le rassemblement de vos disques. Ceux-ci peuvent être un disque ou plusieurs qui partagent la capacité. Ces pools peuvent avoir des règles fixes, être utilisés pour des applications spécifiques. Ceci permet d'avoir une solution plus rapide et simple quand on arrive à la sauvegarde, pas besoin de regarder chaque disque, le pool agit comme un seul grand disque.
+Datasets : un dossier qui sert de point d'entrée pour le pool. Vous pouvez avoir autant de datasets par pool que vous voulez.
 
-L'installation est terminer, maintenant, il faut créer la structure de votre storage. 
+Redondance : ceci est très nécessaire si vous avez plusieurs données importantes que vous voulez perdre en aucun cas. Votre serveur, comme tout autre appareil, a des pièces qui peuvent arrêter de fonctionner. Ceci peut apporter une perte de données.
 
-A. Vocabulaire: 
-
-Pools(Piscine): Les pools sont les rassablement de vos disques. Ceux-ci peuvent être un disque ou plusieurs qui interchange le capacité. Ces pools peuvent avoir des règles fixent, être utilisé pour des applicatiosn spécifique. Ceci permet d'avoir une solution plus rapide et simple quand on arrive à la sauvegarde, pas besoin de regarder chaque drive, le pool agi comme un seul grand drive.
-Datasets: Une ?Ficher qui sert de point d'entrer pour le Pool, il peut avoir autant de dataset par pool que vous voulez.
-
-Redondance/redundancy: Ceci est très nécéssaire si vous plusieurs données importante que vous voulez en aucun cas perdres. Votre serveur, comme tout autre appareil, à des pièces qui peut arrêter de fonctionné. Ceci peut apporter une perte de donné. 
-
-La redondance est l'action d'avoir des "fallback" pour vos données. Voici quelque moyens:
-1. Garder les données très importantes sur d'autre appareils.(Très bien mais si l'appreil est à la même location, vous pouvez peut-être perdre les deux.)
-2. Avoir un "buddy" backup. Avoir un backup dans un autre endroit(serveur cloud, serveur de votre ami, etc.) peut aider avez le risque de a.
-3. Avoir un RAID(expliquer en dessous) sur les disques de votre serveur. Ceci ne protêge pas autant que B, mais ceci est le MEILLEUR moyen de ne pas perdre de données au niveau des Failures(Translate this) de votre serveur. 
-
+La redondance est l'action d'avoir des plans de secours pour vos données. Voici quelques moyens :
+1. Garder les données très importantes sur d'autres appareils. (Très bien, mais si l'appareil est à la même location, vous pouvez peut-être perdre les deux.)
+2. Avoir un « buddy » backup. Avoir un backup dans un autre endroit (serveur cloud, serveur de votre ami, etc.) peut aider à réduire le risque de a.
+3. Avoir un RAID (expliqué en dessous) sur les disques de votre serveur. Ceci ne protège pas autant que B, mais ceci est le MEILLEUR moyen de ne pas perdre de données au niveau des pannes de votre serveur.
 
 ----
 
-B. Creation du/des pool(s) et du RAID:
+#### B. Création du/des pool(s) et du RAID
+Maintenant, c'est la création des pools.
 
-Maintenant, c'est la création du des Pools. 
-
-TrueNAS: Pour TrueNAS, connecter vous au dashboard sur votre autre machine et séléctioné Dataset(**Check if true)
+TrueNAS : pour TrueNAS, connectez-vous au dashboard sur votre autre machine et allez dans **Storage → Create Pool** (CodexFuse, 2026).
 
 ![](../imageNote/truenasDataset.png)
 
-Clicquer sur Add et séléctionné les drives que vous voulez et choissizez la redondance voulu.
+Cliquez sur Add et sélectionnez les disques que vous voulez, puis choisissez la redondance voulue.
 
-Sprite: Les drives sont connécter comme tel sans redondance.
-Mirroir: Les drives ont chaq'une une copie du fichier donné.
-(**Add the raid information of TrueNas here)
+Stripe : les disques sont connectés tels quels, sans redondance.
+Miroir : les disques ont chacun une copie des données.
 
-HexOS: 
+> [!note]
+> Voici les dispositions RAID de TrueNAS (CodexFuse, 2026) :
+> - **Miroir** : 2 disques, tolère 1 panne, 50 % de la capacité utilisable, reconstructions rapides.
+> - **RAID-Z1** : 3 disques ou plus, tolère 1 panne, capacité utile = N − 1.
+> - **RAID-Z2** : 4 disques ou plus, tolère 2 pannes, capacité utile = N − 2. C'est la recommandation courante pour un NAS domestique de 4 à 6 disques.
+> - **RAID-Z3** : 5 disques ou plus, tolère 3 pannes, capacité utile = N − 3.
+> - **Stripe** : pas de redondance.
+>
+> Point important : le niveau de RAID-Z d'un pool ne peut pas être changé après sa création. Il faut donc décider avant de créer le pool.
 
-Au début de serveur, HexOS va directement vous demander de choisir les disques voulu et reccomander un raid. Vous pouvez le faire manuel aussi.
+> [!note]
+> Image à ajouter : capture d'écran de l'interface Storage → Create Pool de TrueNAS.
 
+HexOS :
 
-C. Création du dataset. 
-TrueNAS: Maintenant que le pool est créer, il faut(pas nécéssairement, mais c'est très utile.) créer un dataset. 
+Au début du serveur, HexOS va directement vous demander de choisir les disques voulus et recommander un RAID. Vous pouvez le faire manuellement aussi.
 
-Aller sur Datasets, rajouter un dataset au Pool et lui donner un nom et les droits que vous voulez.
+#### C. Création du dataset
+TrueNAS : maintenant que le pool est créé, il faut (pas nécessairement, mais c'est très utile) créer un dataset.
 
-HexOs: À la creation du Pool, HexOS va vous demander si vous voulez créer le dataset en même temps avec les fichiers de base. Suivez les instructions à l'écrant.
+Allez sur Datasets, rajoutez un dataset au pool et donnez-lui un nom et les droits que vous voulez.
 
-Après avoir créer votre premier dataset, vous être libre de faire ce que vous voulez. Un étape restante avant d'envoyer les fichiers.
+HexOS : à la création du pool, HexOS va vous demander si vous voulez créer le dataset en même temps avec les fichiers de base. Suivez les instructions à l'écran.
 
-<info>
-Vous êtes aucunement oubliger de créer un dataset pour avancer, mais plusieurs application vont DEMANDER d'en avoir un.
+Après avoir créé votre premier dataset, vous êtes libre de faire ce que vous voulez. Une étape restante avant d'envoyer les fichiers.
 
-Vous pouvez avoir un dataset dans un autre dataset. Similaire à avoir un /<- fichier root ou un C: et après avoir plusieurs différent fichers.
-</info>
+> [!info]
+> Vous n'êtes aucunement obligé de créer un dataset pour avancer, mais plusieurs applications vont DEMANDER d'en avoir un.
+>
+> Vous pouvez avoir un dataset dans un autre dataset. Similaire à avoir un / (fichier root) ou un C: et après avoir plusieurs différents dossiers.
 
-3. Envoyer/Recevoir des fichiers (NAS)
+### 3. Envoyer/Recevoir des fichiers (NAS)
+On est maintenant enfin au moment du transfert des fichiers. Votre serveur est à deux doigts de devenir un vrai NAS.
 
-On est maintenant enfin au moment du transfer des fichiers. Votre serveur est a deux doit de devenir un vrai NAS.
+Il y a des millions de façons de transférer les fichiers, toutes vont avoir leurs positifs et leurs négatifs. Je vous donne celle la plus simple et « universelle » de TrueNAS.
 
-Il y a des millions de façons de transfer les fichiers, tous vont avoir leurs positifs et leurs negatifs. Je vous donne celui le plus simple et "universel" de TrueNAS.
+Cette méthode marche sur les deux serveurs. (Rappel ! HexOS est une couche par-dessus TrueNAS, il peut faire tout ce que TrueNAS peut faire.)
 
-Cette méthode marche sur les deux serveur. (*Rappel! HexOs est un wrappeur TrueNAS, il peut faire tout ce que TrueNAS peut faire.)
+#### La méthode SMB
 
-# La méthode SMB. 
+##### A. Créer le partage SMB
+> [!warning]
+> HexOS, après la création du premier partage, va activer le SMB automatiquement. Vous pouvez sauter à la partie B si vous voulez.
+>
+> Si vous voulez suivre pour connaître le TrueNAS, allez dans Settings → TrueNAS et connectez-vous avec Truenas_admin et votre mot de passe.
 
-A.
-<!Warning>
-HexOS après la creation du premier fichier va activer le SMB automatiquement** Vous pouvez sautez à la partie B. si vous voulez.
+Premièrement, assurez-vous d'avoir un dataset dans votre pool.
 
-Si vous voulez suivre pour connaitre le TrueNAS, aller dans settings-> TrueNAS et connecter vous avec Truenas_admin et votre mot de passe. 
-</!Warning>
+Deuxièmement, allez dans l'onglet « Shares » de TrueNAS. Ceci va vous montrer quatre options.
 
-Premièrement, assurer vous d'avoir un dataset dans votre pool. 
+1. SMB (Windows) : le protocole de partage de fichiers universel, utilisé par Windows, macOS et Linux. C'est le plus simple et le plus « universel ».
+2. NFS (Network File System) : plus rapide, orienté Linux et serveurs.
+3. iSCSI : partage de blocs, utilisé pour la virtualisation.
+4. S3 : partage d'objets, utilisé par les applications modernes.
 
-Deuxièment, aller dans l'onglet "Shares" de TrueNAS. Ceci va vous montrer quatres options.
+Nous allons utiliser le SMB Windows. Choisissez le dataset, le user / les groupes de users qui peuvent y accéder, puis acceptez.
 
-1. SMB(windows)
-(describe it here)
+> [!note]
+> Image à ajouter : capture d'écran de l'onglet Shares → Windows Shares (SMB) de TrueNAS.
 
-(*Rajout des trois autre options et description.)
+Et voilà, vous avez maintenant un moyen d'y accéder.
 
+> [!info]
+> Il est possible de créer plusieurs SMB de chaque type sur des datasets différents ou le même.
 
-Nous allons utiliser le SMB windows. Choisissez le dataset, le user/user groupes qui peut y acceder et accepter.
+##### B. Accéder au partage SMB
+Maintenant que le SMB est actif, sur n'importe quelle machine de votre réseau, vous pouvez y accéder.
 
-Et voilà, vous avez maintenant un moyen d'y acceder. 
+**Sur Windows**
 
-<info>
-Il est possible de créer plusieurs SMB de chaque types sur different dataset ou le même.
-</info>
+*Explorateur de fichiers (accès rapide)*
 
-B. 
-Maintenant que le SMB est actif, sur n'importe quel machine de votre network, vous pouvez y acceder.
+- Ouvrez l'Explorateur de fichiers (Win + E), cliquez sur la barre d'adresse en haut et tapez :
+  ```
+  \\<IP_DU_SERVEUR>\<NOM_DU_PARTAGE>
+  ```
+- Appuyez sur Entrée et connectez-vous avec votre nom d'utilisateur et votre mot de passe SMB de TrueNAS. (Astuce : tapez `\` ou `.` dans le champ Domaine si Windows en demande un.)
 
-(
-Sur Windows
+*Terminal (Command Prompt / PowerShell)*
 
+- Connecter temporairement :
+  ```
+  net use Z: \\<IP_DU_SERVEUR>\<NOM_DU_PARTAGE> /user:<NOM_UTILISATEUR> <MOT_DE_PASSE>
+  ```
+- Déconnecter :
+  ```
+  net use Z: /delete
+  ```
 
-File Explorer (Quick Access)
+**Sur Linux**
 
-• Open File Explorer (Win + E), click the address bar at the top, and type:text
-\\<SERVER_IP>\<SHARE_NAME>
-Use code with caution.
-• Press Enter and sign in with your TrueNAS SMB username and password. (Tip: Type \ or . in the Domain field if Windows asks for one.)
+*Explorateur de fichiers (sans root)*
 
-File Explorer (Map as a Permanent Drive)
+La plupart des gestionnaires de fichiers Linux (Nemo sur Linux Mint, Nautilus, Dolphin, Thunar) supportent le SMB nativement :
 
-• Open This PC, click the three dots (...) in the top toolbar, and select Map network drive.
-• Choose a drive letter, enter \\<SERVER_IP>\<SHARE_NAME> in the Folder box, check Reconnect at sign-in, and click Finish.
+- Ouvrez votre gestionnaire de fichiers et appuyez sur Ctrl + L pour focaliser la barre d'adresse (ou cliquez sur « Connect to Server » / « Réseau » dans la barre latérale).
+- Tapez :
+  ```
+  smb://<IP_DU_SERVEUR>/<NOM_DU_PARTAGE>
+  ```
+- Appuyez sur Entrée et entrez vos identifiants TrueNAS. Laissez le champ Domaine à WORKGROUP (ou vide).
 
-Terminal (Command Prompt / PowerShell)
+*Terminal (client interactif, style FTP)*
 
-• Connect temporarily:cmd
-net use Z: \\<SERVER_IP>\<SHARE_NAME> /user:<USERNAME> <PASSWORD>
-Use code with caution.
-• Disconnect:cmd
-net use Z: /delete
-Use code with caution.
+Si vous voulez juste parcourir ou récupérer un fichier depuis le terminal sans monter quoi que ce soit, installez smbclient et lancez :
+```
+smbclient //<IP_DU_SERVEUR>/<NOM_DU_PARTAGE> -U <NOM_UTILISATEUR>
+```
+Une fois connecté, utilisez les commandes standard comme `ls`, `cd`, `get <nom_fichier>` et `put <nom_fichier>`.
 
-Sur Linux
+> [!note]
+> Pour un montage permanent automatique au démarrage (via /etc/fstab), il faut créer un fichier de credentials caché, le verrouiller avec `chmod 600`, puis ajouter une entrée dans /etc/fstab avec les drapeaux `_netdev` et `nofail` (pour que la machine ne se bloque pas au boot si le serveur est hors ligne).
 
-
-File Explorer (No Root Required)
-
-Most Linux desktop file managers (Nemo on Linux Mint, Nautilus, Dolphin, Thunar) support SMB natively via GVFS/KIO:
-• Open your file manager and press Ctrl + L to focus the address bar (or click Connect to Server / Network in the sidebar).
-• Type:text
-smb://<SERVER_IP>/<SHARE_NAME>
-Use code with caution.
-• Press Enter and enter your TrueNAS credentials. Leave the Domain field as WORKGROUP (or blank).
-
-Terminal: Interactive Client (FTP-Style)
-
-If you just want to browse or grab a file from the terminal without mounting anything to your filesystem, install smbclient and run:
-bash
-smbclient //<SERVER_IP>/<SHARE_NAME> -U <USERNAME>
-Use code with caution.
-Once connected, use standard commands like ls, cd, get <filename>, and put <filename>.
-
-Terminal: Temporary Mount
-
-To attach the share to a local folder so any app or script can read/write to it:
-1. Install CIFS utilities (if not already installed): sudo apt install cifs-utils
-2. Create a local mount point: sudo mkdir -p /mnt/truenas
-3. Mount the share:bash
-sudo mount -t cifs //<SERVER_IP>/<SHARE_NAME> /mnt/truenas -o username=<USERNAME>,uid=$(id -u),gid=$(id -g)
-Use code with caution.
-
-Terminal: Permanent Auto-Mount (/etc/fstab)
-
-To make the share mount automatically on boot without storing your password in plain text:
-1. Create a hidden credentials file:bash
-nano ~/.smbcredentials
-Use code with caution.
-Add these two lines and save:text
-username=<USERNAME>
-password=<PASSWORD>
-Use code with caution.
-2. Lock down the file permissions:bash
-chmod 600 ~/.smbcredentials
-Use code with caution.
-3. Add the mount entry to /etc/fstab (sudo nano /etc/fstab):text
-//<SERVER_IP>/<SHARE_NAME> /mnt/truenas cifs credentials=/home/<LOCAL_USER>/.smbcredentials,uid=1000,gid=1000,_netdev,nofail 0 0
-Use code with caution.
-(The _netdev and nofail flags ensure your machine won't hang on boot if the server or VPN is offline.)
-4. Test it immediately: sudo mount -a)**Transform this for the notes in French + Add the direct file explorer(both linux and windows) way + Remove some shit so it feels like I wrote it.**
-
-Liste de méthodes à essayer.
-- Linux: commande rsync
-- Une application file manager.
-- HexOS seulement (Folder->Drag and Drop) ,ceci marche avec HTTP
+Liste de méthodes à essayer :
+- Linux : commande rsync
+- Une application file manager
+- HexOS seulement (Folder → Drag and Drop), ceci marche avec HTTP
 - etc.
-(**Maybe add some of it here)
 
+### 4. Installation d'applications, conteneurs, VMs
+## Sources
 
-4. Installation d'appliation, containeurs, VMs.
-
-
-
-
+- CodexFuse, « How to Use TrueNAS: The Beginner's Guide » (31 octobre 2026). [Lien](https://codexfuse.dev/blog/how-to-use-truenas)
+- TrueNAS — site officiel : [truenas.com](https://www.truenas.com/) et [TrueNAS Community Edition](https://www.truenas.com/truenas-community-edition/) (consulté en décembre 2026).
+- HexOS — site officiel : [hexos.com](https://hexos.com/) (consulté en décembre 2026).
