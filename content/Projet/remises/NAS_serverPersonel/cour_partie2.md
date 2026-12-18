@@ -24,6 +24,7 @@ Faites sûr de noter votre compte utilisateur/password de l'OS.
 
 Si l'installation de TrueNAS/HexOS a bien fonctionné. Si vous utilisez un écran, voici ce que vous allez voir :
 
+<!-- Image : terminal TrueNAS après l'installation (affiche l'IP du serveur pour la connexion en réseau local). -->
 ![](../imageNote/truenasTerminal.png)
 
 Si vous voyez ceci, bravo ! Vous pouvez maintenant prendre l'IP de cette installation et vous connecter par le réseau local sur un autre appareil.
@@ -49,6 +50,7 @@ Maintenant, c'est la création des pools.
 
 TrueNAS : pour TrueNAS, connectez-vous au dashboard sur votre autre machine et allez dans **Storage → Create Pool** (CodexFuse, 2026).
 
+<!-- Image : interface TrueNAS — création du pool / dataset. -->
 ![](../imageNote/truenasDataset.png)
 
 Cliquez sur Add et sélectionnez les disques que vous voulez, puis choisissez la redondance voulue.
@@ -66,8 +68,8 @@ Miroir : les disques ont chacun une copie des données.
 >
 > Point important : le niveau de RAID-Z d'un pool ne peut pas être changé après sa création. Il faut donc décider avant de créer le pool.
 
-> [!note]
-> Image à ajouter : capture d'écran de l'interface Storage → Create Pool de TrueNAS.
+<!-- Image : interface Storage → Create Pool de TrueNAS (sélection des disques et du RAID). -->
+![](../imageNote/poolCreation.png)
 
 HexOS :
 
@@ -113,8 +115,8 @@ Deuxièmement, allez dans l'onglet « Shares » de TrueNAS. Ceci va vous montrer
 
 Nous allons utiliser le SMB Windows. Choisissez le dataset, le user / les groupes de users qui peuvent y accéder, puis acceptez.
 
-> [!note]
-> Image à ajouter : capture d'écran de l'onglet Shares → Windows Shares (SMB) de TrueNAS.
+<!-- Image : onglet Shares → Windows Shares (SMB) de TrueNAS. -->
+![](../imageNote/smb.png)
 
 Et voilà, vous avez maintenant un moyen d'y accéder.
 

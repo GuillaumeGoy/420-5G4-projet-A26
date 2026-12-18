@@ -18,8 +18,10 @@ HexOS : parcourez les applications que HexOS vous offre. (Attention/Rappel : s'i
 
 Certaines applications vont vous demander des options ou des dépendances. Par exemple, une application de base de données va demander un dataset et des variables d'environnement, et une application de média va demander le chemin vers vos fichiers.
 
-> [!note]
-> Image à ajouter : capture d'écran de l'onglet Apps de TrueNAS.
+<!-- Image : onglet Apps de TrueNAS. -->
+![](../imageNote/apps.png)
+<!-- Image : catalogue d'applications de HexOS. -->
+![](../imageNote/hexApps.png)
 
 #### Suggestion d'application
 Les applications que je vous suggère sont :
@@ -34,8 +36,8 @@ Tailscale est extrêmement sécurisé, alors l'accès va être très utile.
 
 Jellyfin : une application open-source qui laisse votre serveur être utilisé comme Netflix ou tout autre service de média (vidéo, audio, images, etc.).
 
-> [!note]
-> Image à ajouter : capture d'écran de l'interface Tailscale (tailnet) ou de Jellyfin.
+<!-- Image : interface Tailscale (tailnet). -->
+![](../imageNote/tailscale.png)
 
 ### 2. Les Containers et VMs
 > [!warning]
@@ -55,8 +57,8 @@ Les VMs sont souvent utilisées pour avoir des services non offerts dans TrueNAS
 >
 > TrueNAS 25.10 « Goldeye » a des interfaces séparées pour la « Virtualization » (VMs) et les « Containers ».
 
-> [!note]
-> Image à ajouter : capture d'écran de l'interface Virtualization/Containers de TrueNAS 25.10.
+<!-- Image : interface Virtualization (VMs) de TrueNAS. -->
+![](../imageNote/VM.png)
 
 ## Sources
 

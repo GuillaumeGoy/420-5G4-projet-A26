@@ -19,8 +19,9 @@ Un NAS est un type de serveur lié, comme le nom dit, au stockage de données. L
 
 La technologie des NAS a évolué énormément au fil des années, au point que le NAS est devenu la base du serveur local et souvent interchangable avec celui-ci.
 
-> [!note]
-> Image à ajouter : photo d'un NAS domestique (ex. : Ugreen) ou d'un vieux PC de bureau transformé en serveur.
+<!-- Image : exemple de NAS domestique (serveur de stockage personnel). -->
+![](../imageNote/NAS.jpg)
+Example de NAS personel
 
 #### c. TrueNAS
 TrueNAS est un OS, open-source, basé sur Linux. Historiquement, TrueNAS était basé sur FreeNAS qui était un OS FreeBSD. Depuis, les éditions CORE et SCALE ont été unifiées sous le nom TrueNAS (TrueNAS, 2026).
@@ -64,8 +65,9 @@ Il est important d'avoir un SSD pour le boot drive pour avoir plus de vitesse ! 
 > Pas besoin de commencer votre serveur avec le meilleur des CPU, 128 Go de RAM, 200 Go de stockage en miroir.
 > Si vous voulez seulement stocker des données, trouvez une bonne caisse et achetez/améliorez le serveur au besoin.
 
-> [!note]
-> Image à ajouter : photo des composants d'un NAS (SSD de boot, disques de données, RAM).
+<!-- Image : intérieur d'un NAS (disques, SSD, RAM). Source : Backblaze (nas-buying-guide). -->
+![](../imageNote/interior.png)
+source - https://www.backblaze.com/blog/nas-buying-guide/
 
 Dans la prochaine partie, nous allons parler du serveur tel quel.
 
